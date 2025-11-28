@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja TV - As Melhores Ofertas em Televisores</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #0b56a6 0%, #084585 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffc107;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffc107;
+        }
+
+        .cart-btn {
+            background: #e53935;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .cart-btn:hover {
+            background: #c62828;
+            transform: scale(1.05);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0b56a6 0%, #1976d2 100%);
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #ffc107;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .search-btn {
+            background: #e53935;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .search-btn:hover {
+            background: #c62828;
+        }
+
+        .badges {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 500;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-banner {
+            margin-top: 2rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+        }
+
+        /* Filters */
+        .filters {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            height: fit-content;
+            position: sticky;
+            top: 1rem;
+        }
+
+        .filter-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-section h3 {
+            color: #0b56a6;
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .filter-option input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .price-inputs {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .price-inputs input {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        /* Products Section */
+        .products-section {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .products-header h2 {
+            color: #0b56a6;
+        }
+
+        .sort-select {
+            padding: 0.7rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .product-brand {
+            color: #666;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 0.3rem;
+        }
+
+        .product-name {
+            color: #333;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            min-height: 2.5rem;
+        }
+
+        .product-warranty {
+            color: #4caf50;
+            font-size: 0.85rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .product-prices {
+            margin-bottom: 1rem;
+        }
+
+        .old-price {
+            color: #999;
+            text-decoration: line-through;
+            font-size: 0.9rem;
+        }
+
+        .current-price {
+            color: #e53935;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .free-shipping {
+            color: #4caf50;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-add {
+            flex: 1;
+            background: #ffc107;
+            color: #333;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-add:hover {
+            background: #ffb300;
+        }
+
+        .btn-details {
+            background: #0b56a6;
+            color: white;
+            border: none;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-details:hover {
+            background: #084585;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-inspiration {
+            color: #ffc107;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                position: static;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">🖥️ Loja TV</div>
+            <nav>
+                <ul>
+                    <li><a href="#ofertas">Ofertas</a></li>
+                    <li><a href="#produtos">Produtos</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+            <button class="cart-btn" onclick="alert('🛒 Carrinho vazio')">🛒 Carrinho</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <h1>🔥 Super Ofertas em Televisores 🔥</h1>
+            <p class="hero-subtitle">As melhores marcas com os melhores preços!</p>
+            
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" class="search-input" id="searchInput" placeholder="Busque por marca, tamanho ou modelo...">
+                    <button class="search-btn" onclick="applyFilters()">Buscar</button>
+                </div>
+            </div>
+
+            <div class="badges">
+                <div class="badge">🚚 Frete Grátis</div>
+                <div class="badge">💳 Parcelamento em até 12x</div>
+                <div class="badge">🎁 Ganhe Cupons</div>
+                <div class="badge">⚡ Entrega Rápida</div>
+            </div>
+
+            <div class="hero-banner">
+                <svg width="300" height="200" viewBox="0 0 300 200" style="margin: 0 auto; display: block;">
+                    <rect x="30" y="40" width="240" height="140" rx="10" fill="#333" stroke="#ffc107" stroke-width="3"/>
+                    <rect x="40" y="50" width="220" height="110" fill="#1a1a1a"/>
+                    <circle cx="150" cy="185" r="8" fill="#555"/>
+                    <rect x="130" y="170" width="40" height="10" fill="#555"/>
+                    <text x="150" y="110" text-anchor="middle" fill="#ffc107" font-size="24" font-weight="bold">TV</text>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Filters -->
+        <aside class="filters">
+            <div class="filter-section">
+                <h3>🏷️ Marca</h3>
+                <div class="filter-option">
+                    <input type="checkbox" id="samsung" value="Samsung" onchange="applyFilters()">
+                    <label for="samsung">Samsung</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="lg" value="LG" onchange="applyFilters()">
+                    <label for="lg">LG</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="philco" value="Philco" onchange="applyFilters()">
+                    <label for="philco">Philco</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="philips" value="Philips" onchange="applyFilters()">
+                    <label for="philips">Philips</label>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h3>💰 Preço</h3>
+                <div class="price-inputs">
+                    <input type="number" id="minPrice" placeholder="Min" onchange="applyFilters()">
+                    <input type="number" id="maxPrice" placeholder="Max" onchange="applyFilters()">
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h3>🚚 Entrega</h3>
+                <div class="filter-option">
+                    <input type="checkbox" id="freeShipping" onchange="applyFilters()">
+                    <label for="freeShipping">Frete Grátis</label>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Products Section -->
+        <section class="products-section">
+            <div class="products-header">
+                <h2>Produtos em Destaque</h2>
+                <select class="sort-select" id="sortSelect" onchange="applyFilters()">
+                    <option value="relevant">Mais Relevantes</option>
+                    <option value="price-asc">Menor Preço</option>
+                    <option value="price-desc">Maior Preço</option>
+                </select>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be inserted here by JavaScript -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Loja TV - Todos os direitos reservados</p>
+        <p class="footer-inspiration">Inspirado em Casas Bahia e Lojas CEM</p>
+    </footer>
+
+    <script>
+        // Product database
+        const allProducts = [
+            {
+                id: 1,
+                name: 'Smart TV Samsung 50" Crystal UHD 4K',
+                brand: 'Samsung',
+                price: 2299.00,
+                oldPrice: 2999.00,
+                warranty: '1 ano de garantia',
+                freeShipping: true
+            },
+            {
+                id: 2,
+                name: 'Smart TV LG 55" NanoCell 4K',
+                brand: 'LG',
+                price: 2799.00,
+                oldPrice: 3499.00,
+                warranty: '1 ano de garantia',
+                freeShipping: true
+            },
+            {
+                id: 3,
+                name: 'TV Philco 43" Full HD',
+                brand: 'Philco',
+                price: 1499.00,
+                oldPrice: 1899.00,
+                warranty: '6 meses de garantia',
+                freeShipping: false
+            },
+            {
+                id: 4,
+                name: 'Smart TV Philips 65" QLED 4K',
+                brand: 'Philips',
+                price: 3999.00,
+                oldPrice: 4999.00,
+                warranty: '2 anos de garantia',
+                freeShipping: true
+            },
+            {
+                id: 5,
+                name: 'Smart TV Samsung 32" HD',
+                brand: 'Samsung',
+                price: 1199.00,
+                oldPrice: 1599.00,
+                warranty: '1 ano de garantia',
+                freeShipping: false
+            },
+            {
+                id: 6,
+                name: 'Smart TV LG 43" 4K UHD ThinQ AI',
+                brand: 'LG',
+                price: 1999.00,
+                oldPrice: 2499.00,
+                warranty: '1 ano de garantia',
+                freeShipping: true
+            },
+            {
+                id: 7,
+                name: 'TV Philco 50" Smart 4K',
+                brand: 'Philco',
+                price: 1899.00,
+                oldPrice: 2399.00,
+                warranty: '1 ano de garantia',
+                freeShipping: true
+            },
+            {
+                id: 8,
+                name: 'Smart TV Philips 50" 4K Ambilight',
+                brand: 'Philips',
+                price: 2599.00,
+                oldPrice: 3199.00,
+                warranty: '1 ano de garantia',
+                freeShipping: true
+            },
+            {
+                id: 9,
+                name: 'Smart TV Samsung 75" QLED 4K',
+                brand: 'Samsung',
+                price: 5999.00,
+                oldPrice: 7499.00,
+                warranty: '2 anos de garantia',
+                freeShipping: true
+            },
+            {
+                id: 10,
+                name: 'Smart TV LG 65" OLED 4K',
+                brand: 'LG',
+                price: 6499.00,
+                oldPrice: 7999.00,
+                warranty: '2 anos de garantia',
+                freeShipping: true
+            },
+            {
+                id: 11,
+                name: 'TV Philco 32" HD',
+                brand: 'Philco',
+                price: 899.00,
+                oldPrice: 1199.00,
+                warranty: '6 meses de garantia',
+                freeShipping: false
+            },
+            {
+                id: 12,
+                name: 'Smart TV Philips 43" Full HD',
+                brand: 'Philips',
+                price: 1699.00,
+                oldPrice: 2199.00,
+                warranty: '1 ano de garantia',
+                freeShipping: false
+            }
+        ];
+
+        // Render products
+        function renderProducts(products) {
+            const grid = document.getElementById('productsGrid');
+            
+            if (products.length === 0) {
+                grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 2rem; color: #666;">Nenhum produto encontrado.</p>';
+                return;
+            }
+
+            grid.innerHTML = products.map(product => `
+                <div class="product-card">
+                    <div class="product-image">
+                        <svg width="150" height="100" viewBox="0 0 150 100">
+                            <rect x="10" y="15" width="130" height="70" rx="5" fill="#333" stroke="#0b56a6" stroke-width="2"/>
+                            <rect x="20" y="22" width="110" height="56" fill="#1a1a1a"/>
+                            <circle cx="75" cy="90" r="4" fill="#555"/>
+                            <rect x="65" y="82" width="20" height="5" fill="#555"/>
+                        </svg>
+                    </div>
+                    <div class="product-brand">${product.brand}</div>
+                    <div class="product-name">${product.name}</div>
+                    <div class="product-warranty">✓ ${product.warranty}</div>
+                    <div class="product-prices">
+                        <div class="old-price">De R$ ${product.oldPrice.toFixed(2)}</div>
+                        <div class="current-price">R$ ${product.price.toFixed(2)}</div>
+                    </div>
+                    ${product.freeShipping ? '<div class="free-shipping">🚚 Frete Grátis</div>' : '<div style="height: 1.2rem;"></div>'}
+                    <div class="product-actions">
+                        <button class="btn-add" onclick="addToCart('${product.name}', ${product.price})">Adicionar</button>
+                        <button class="btn-details" onclick="showDetails('${product.name}', ${product.price})">Ver</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Apply filters
+        function applyFilters() {
+            let filtered = [...allProducts];
+
+            // Search filter
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            if (searchTerm) {
+                filtered = filtered.filter(p => 
+                    p.name.toLowerCase().includes(searchTerm) || 
+                    p.brand.toLowerCase().includes(searchTerm)
+                );
+            }
+
+            // Brand filter
+            const selectedBrands = [];
+            ['samsung', 'lg', 'philco', 'philips'].forEach(brand => {
+                if (document.getElementById(brand).checked) {
+                    selectedBrands.push(document.getElementById(brand).value);
+                }
+            });
+            if (selectedBrands.length > 0) {
+                filtered = filtered.filter(p => selectedBrands.includes(p.brand));
+            }
+
+            // Price filter
+            const minPrice = parseFloat(document.getElementById('minPrice').value) || 0;
+            const maxPrice = parseFloat(document.getElementById('maxPrice').value) || Infinity;
+            filtered = filtered.filter(p => p.price >= minPrice && p.price <= maxPrice);
+
+            // Free shipping filter
+            if (document.getElementById('freeShipping').checked) {
+                filtered = filtered.filter(p => p.freeShipping);
+            }
+
+            // Sort
+            const sortBy = document.getElementById('sortSelect').value;
+            if (sortBy === 'price-asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortBy === 'price-desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            }
+
+            renderProducts(filtered);
+        }
+
+        // Add to cart
+        function addToCart(name, price) {
+            alert(`✅ "${name}" foi adicionado ao carrinho!\nValor: R$ ${price.toFixed(2)}`);
+        }
+
+        // Show details
+        function showDetails(name, price) {
+            const installment = (price / 12).toFixed(2);
+            alert(`📺 ${name}\n\n💰 R$ ${price.toFixed(2)}\n💳 12x de R$ ${installment} sem juros\n🚚 Frete calculado no checkout\n✓ Garantia do fabricante\n📦 Produto novo e lacrado`);
+        }
+
+        // Initialize
+        renderProducts(allProducts);
+    </script>
+</body>
+</html>
